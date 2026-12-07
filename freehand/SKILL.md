@@ -136,7 +136,7 @@ entirely: the work stays local and you report where it stopped.
    commit and push again to the same branch, and watch the new run. Stop only on
    green checks, or on an impasse to bring back to the user.
 
-4. **Address automated reviews.** Bots such as Copilot or CodeRabbit can review
+4. **Address automated reviews.** Bots such as Copilot or SonarCloud can review
    the pull request, sometimes after CI finishes. Wait until no bot remains in
    the pull request's `reviewRequests` and no review check is still running,
    then list the unresolved review threads (GraphQL `reviewThreads`). For each
