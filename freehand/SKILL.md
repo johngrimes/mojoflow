@@ -136,8 +136,20 @@ entirely: the work stays local and you report where it stopped.
    commit and push again to the same branch, and watch the new run. Stop only on
    green checks, or on an impasse to bring back to the user.
 
-4. **Report** the pull request URL and the CI outcome. The pull request stays
-   in draft.
+4. **Address automated reviews.** Bots such as Copilot or CodeRabbit can review
+   the pull request, sometimes after CI finishes. Wait until no bot remains in
+   the pull request's `reviewRequests` and no review check is still running,
+   then list the unresolved review threads (GraphQL `reviewThreads`). For each
+   thread opened by a bot, judge whether the comment is warranted. Fix the
+   warranted ones, commit and push. Reply to every bot thread with a concise
+   comment - the fix made, or why no change was needed
+   (`addPullRequestReviewThreadReply`) - and resolve it (`resolveReviewThread`).
+   A push restarts CI and can prompt a new review, so return to step 3 until the
+   checks are green and no bot thread is unresolved. Leave threads from human
+   reviewers to the user.
+
+5. **Report** the pull request URL, the CI outcome, and the automated review
+   comments addressed or declined. The pull request stays in draft.
 
 Never push to a main or release branch, and never mark the pull request ready
 for review.
